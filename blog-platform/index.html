@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="The Common Room is an independent journal for curious readers.">
+  <title>The Common Room · Journal</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <nav class="wrap nav" aria-label="Journal">
+      <a class="brand" href="/blog/">The Common Room<span>.</span></a>
+      <div class="nav-actions">
+        <a href="/blog/" class="journal-link">Journal</a>
+        <button id="write" class="primary">Write a post</button>
+        <button id="account" class="text-button">Sign in</button>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <p id="page-error" class="error" role="alert" hidden></p>
+    <section id="home" aria-labelledby="home-title">
+      <header class="intro"><h1 id="home-title">The journal.</h1><p>Read and discuss stories about design, culture, technology, and everyday life.</p></header>
+      <div id="featured"></div>
+      <div class="feed-header">
+        <h2>All articles</h2>
+        <label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Search articles" aria-label="Search articles"></label>
+      </div>
+      <nav class="categories" id="categories" aria-label="Article categories">
+        <button data-category="" aria-pressed="true">All topics</button>
+        <button data-category="Design" aria-pressed="false">Design</button>
+        <button data-category="Culture" aria-pressed="false">Culture</button>
+        <button data-category="Technology" aria-pressed="false">Technology</button>
+        <button data-category="Life" aria-pressed="false">Life</button>
+      </nav>
+      <div id="feed" class="feed" aria-live="polite"></div>
+    </section>
+    <section id="article" aria-label="Article" hidden>
+      <a class="back-link" href="#journal"><span aria-hidden="true">←</span> Back to the journal</a>
+      <div id="article-content"></div>
+      <section id="comments" class="comments" aria-labelledby="comments-title" hidden>
+        <h2 id="comments-title">Comments</h2>
+        <div id="comment-list"></div>
+        <button id="sign-to-comment" class="secondary">Sign in to comment</button>
+        <form id="comment-form" hidden>
+          <label for="comment-body">Leave a comment</label>
+          <textarea name="body" id="comment-body" required rows="4" maxlength="1200"></textarea>
+          <p class="error" data-error role="alert" hidden></p>
+          <button type="submit" class="primary">Post comment</button>
+        </form>
+      </section>
+    </section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="/blog/">The Common Room<span>.</span></a><span>An independent journal</span></footer>
+  <dialog id="auth">
+    <form>
+      <div class="dialog-top"><h2 data-auth-title>Sign in</h2><button type="button" data-close class="close" aria-label="Close">×</button></div>
+      <label hidden>Name<input name="name" maxlength="60" autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+      <label>Password<input name="password" type="password" required maxlength="128"></label>
+      <p class="error" data-error role="alert" hidden></p>
+      <button type="submit" class="primary">Sign in</button>
+      <button type="button" class="text-button" data-auth-toggle></button>
+    </form>
+  </dialog>
+  <dialog id="post-editor">
+    <form>
+      <div class="dialog-top"><h2 id="editor-title">Write a post</h2><button type="button" data-close class="close" aria-label="Close">×</button></div>
+      <label>Title<input name="title" maxlength="120" required autofocus></label>
+      <label>Topic<select name="category"><option>Design</option><option>Culture</option><option>Technology</option><option>Life</option></select></label>
+      <label>Summary<input name="summary" maxlength="230" required></label>
+      <label>Article<textarea name="body" maxlength="16000" rows="9" required></textarea></label>
+      <p class="error" data-error role="alert" hidden></p>
+      <button type="submit" class="primary">Publish post</button>
+    </form>
+  </dialog>
+  <p id="status" class="sr-only" role="status"></p>
+</body>
+</html>
